@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFO 2 - Flask, SQLite y Tareas</title>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #192028;
+            background: #f0f2f5;
+        }
+
+        header {
+            background: #1c3b63;
+            color: rgb(252, 246, 246);
+            padding: 40px 20px;
+        }
+
+        .wrap {
+            width: min(1100px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        main {
+            padding: 24px 0 40px;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #f7f9fb;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        code {
+            background: #e0e4e9;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        figure {
+            margin: 0;
+            background: white;
+            border: 1px solid #d9dee3;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #dae1e8;
+        }
+
+        figcaption {
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        ul {
+            padding-left: 18px;
+            margin-bottom: 0;
+        }
+
+        p:last-child,
+        ul:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <h1>PFO 2 - Flask, SQLite y Tareas</h1>
+            <p>Entrega simple con registro, login con sesiones, pagina protegida y CRUD de tareas.</p>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="panel">
+            <h2>Resumen</h2>
+            <p>
+                Este proyecto usa Flask como servidor web, SQLite como base de datos y un cliente de consola hecho con
+                <code>requests</code>. El objetivo fue mantener una solucion clara, corta y facil de entender.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Componentes</h2>
+            <ul>
+                <li><code>servidor.py</code>: rutas, sesiones, base de datos y API.</li>
+                <li><code>cliente.py</code>: menu de consola para usar el sistema.</li>
+                <li><code>requirements.txt</code>: Flask y requests.</li>
+                <li><code>pruebas/</code>: capturas originales de las pruebas.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Como ejecutar</h2>
+            <p>Crear entorno virtual e instalar dependencias:</p>
+            <p>
+                <code>python -m venv venv</code><br>
+                <code>venv\Scripts\activate</code><br>
+                <code>pip install -r requirements.txt</code>
+            </p>
+            <p>Luego ejecutar:</p>
+            <p>
+                <code>python servidor.py</code><br>
+                <code>python cliente.py</code>
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Pruebas y capturas</h2>
+            <div class="grid">
+                <figure>
+                    <img src="pruebas/registroUser.png" alt="Captura del registro de usuario">
+                    <figcaption>Registro de usuario</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/login.png" alt="Captura del login">
+                    <figcaption>Login</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/creaciontarea1.png" alt="Captura de la primera creacion de tarea">
+                    <figcaption>Creacion de tarea 1</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/creaciontarea2.png" alt="Captura de la segunda creacion de tarea">
+                    <figcaption>Creacion de tarea 2</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/vertodaslastareas.png" alt="Captura del listado de tareas">
+                    <figcaption>Ver todas las tareas</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/editartarea1.png" alt="Captura de la edicion de una tarea">
+                    <figcaption>Editar tarea</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/marcartareaterminada.png" alt="Captura de una tarea marcada como terminada">
+                    <figcaption>Marcar tarea como terminada</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/eliminarTarea.png" alt="Captura de la eliminacion de una tarea">
+                    <figcaption>Eliminar tarea</figcaption>
+                </figure>
+                <figure>
+                    <img src="pruebas/cerrarsesion.png" alt="Captura del cierre de sesion">
+                    <figcaption>Cerrar sesion</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Respuestas conceptuales</h2>
+
+            <h3>1. Por que hashear contrasenas</h3>
+            <p>
+                Las contrasenas no deben guardarse en texto plano. Si alguien accede a la base de datos, podria leerlas
+                directamente. Al usar un hash, el sistema guarda un valor transformado y luego compara la contrasena
+                ingresada con ese hash mediante <code>check_password_hash</code>. De esa forma, la contrasena real no
+                queda expuesta.
+            </p>
+
+            <h3>2. Ventajas de SQLite en este proyecto</h3>
+            <p>
+                SQLite es una buena opcion para este trabajo porque es simple, liviano y no necesita un servidor
+                separado. Todo queda guardado en un archivo <code>.db</code>, lo que facilita la instalacion, la prueba
+                y la entrega. Para una aplicacion chica y educativa, alcanza perfectamente.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>Aclaracion sobre GitHub Pages</h2>
+            <p>
+                GitHub Pages solo publica contenido estatico. Puede mostrar esta documentacion y las imagenes, pero no
+                puede ejecutar Flask ni SQLite. Por eso la aplicacion se corre localmente y esta pagina funciona como
+                presentacion de la entrega.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
